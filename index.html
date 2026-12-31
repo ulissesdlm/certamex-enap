@@ -2811,7 +2811,7 @@ function comeca(){var m0=meta();
 function hhmm(d){return d?pad(d.getHours())+":"+pad(d.getMinutes()):""}
 function barra(){var b=document.getElementById("syncBar");if(!b){b=document.createElement("div");b.id="syncBar";document.body.appendChild(b)}
   var h;if(!SB)h='<span>Progresso só neste navegador (sem conexão com a nuvem).</span>';
-  else if(!USER)h='<span>Entre com sua conta Google para salvar seu progresso em qualquer aparelho. Guardamos só seu e-mail e seu progresso.</span><button class="b p s" id="syncEntrar">Entrar com Google</button>';
+  else if(!USER)h='<span>Entre com sua conta Google para salvar seu progresso em qualquer aparelho. Guardamos seu e-mail e seu progresso (<a href="privacidade.html" target="_blank" rel="noopener">privacidade</a>).</span><button class="b p s" id="syncEntrar">Entrar com Google</button>';
   else if(ESTADO==="negado")h='<span>Esta conta Google não tem acesso a este painel.</span><button class="b s" id="syncSair">Sair</button>';
   else if(ESTADO==="erro")h='<span>Não consegui salvar na nuvem agora. Seu progresso continua neste navegador.</span><button class="b s" id="syncDenovo">Tentar de novo</button>';
   else h='<span>'+(ESTADO==="ok"?"Progresso salvo na nuvem"+(ULT?" às "+hhmm(ULT):""):ESTADO==="pendente"||ESTADO==="enviando"?"Salvando na nuvem…":"Conectando…")+' · '+esc(USER.email||"")+'</span><button class="b s" id="syncSair">Sair</button>';
@@ -2829,6 +2829,8 @@ function inicia(){if(!window.supabase||!window.supabase.createClient){barra();re
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",inicia);else inicia();
 window.certamexSync={coleta:coleta,mescla:mescla,envia:envia};
 })();
+
+;(function(){try{var f=document.querySelector("footer");if(f&&!document.getElementById("linkPriv")){var a=document.createElement("a");a.id="linkPriv";a.href="privacidade.html";a.target="_blank";a.rel="noopener";a.textContent="Política de privacidade";a.style.marginLeft="6px";f.appendChild(document.createTextNode(" "));f.appendChild(a)}}catch(e){}})();
 
 })();
 </script>
