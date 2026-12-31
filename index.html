@@ -2814,11 +2814,15 @@ function barra(){var b=document.getElementById("syncBar");if(!b){b=document.crea
   else if(!USER)h='<span>Entre com sua conta Google para salvar seu progresso em qualquer aparelho. Guardamos seu e-mail e seu progresso (<a href="privacidade.html" target="_blank" rel="noopener">privacidade</a>).</span><button class="b p s" id="syncEntrar">Entrar com Google</button>';
   else if(ESTADO==="negado")h='<span>Esta conta Google não tem acesso a este painel.</span><button class="b s" id="syncSair">Sair</button>';
   else if(ESTADO==="erro")h='<span>Não consegui salvar na nuvem agora. Seu progresso continua neste navegador.</span><button class="b s" id="syncDenovo">Tentar de novo</button>';
-  else h='<span>'+(ESTADO==="ok"?"Progresso salvo na nuvem"+(ULT?" às "+hhmm(ULT):""):ESTADO==="pendente"||ESTADO==="enviando"?"Salvando na nuvem…":"Conectando…")+' · '+esc(USER.email||"")+'</span><button class="b s" id="syncSair">Sair</button>';
-  b.innerHTML=h}
+  else h=null;
+  var r=document.getElementById("syncRod");if(!r){var f=document.querySelector("footer");if(f){r=document.createElement("div");r.id="syncRod";r.style.marginTop="8px";f.appendChild(r)}}
+  if(h===null){b.innerHTML="";b.style.display="none";
+    if(r)r.innerHTML=(ESTADO==="ok"?"Progresso salvo na nuvem"+(ULT?" às "+hhmm(ULT):""):ESTADO==="pendente"||ESTADO==="enviando"?"Salvando na nuvem…":"Conectando…")+' · '+esc(USER.email||"")+' · <a href="#" id="syncSair">Sair</a>';
+    return}
+  if(r)r.innerHTML="";b.style.display="";b.innerHTML=h}
 document.addEventListener("click",function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest("#syncEntrar,#syncSair,#syncDenovo");if(!t)return;
   if(t.id==="syncEntrar")SB.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
-  else if(t.id==="syncSair"){var p=OK?envia():Promise.resolve();p.then(function(){return SB.auth.signOut({scope:"local"})}).then(function(){USER=null;OK=false;ESTADO="off";limpaLocal(null);location.reload()})}
+  else if(t.id==="syncSair"){ev.preventDefault();var p=OK?envia():Promise.resolve();p.then(function(){return SB.auth.signOut({scope:"local"})}).then(function(){USER=null;OK=false;ESTADO="off";limpaLocal(null);location.reload()})}
   else if(t.id==="syncDenovo"){ESTADO="conectando";barra();(OK?envia():comeca())}});
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&TIMER)envia()});
 function inicia(){if(!window.supabase||!window.supabase.createClient){barra();return}
